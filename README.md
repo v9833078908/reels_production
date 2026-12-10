@@ -2,11 +2,41 @@
 
 A local starter kit for editing vertical videos with FFmpeg, Whisper, and HyperFrames. Use the FFmpeg tool to retime a finished reel and the editable 9:16 example to learn how to place a timed overlay.
 
+## Install
+
+To clone the repository and run the speed tool, install Git, Python 3.10+, and FFmpeg 5.1+ with the `libx264` encoder. The tool uses the Python standard library.
+
+| Platform | Install prerequisites |
+| --- | --- |
+| macOS with Homebrew | `brew install git python ffmpeg` |
+| Ubuntu 24.04 | `sudo apt update && sudo apt install git python3 ffmpeg` |
+| Windows with WSL 2 | Open an Ubuntu 24.04 terminal in WSL and use the Ubuntu command. |
+
+If needed, set up your platform first. [Install Homebrew on macOS](https://brew.sh/) · [Install WSL on Windows](https://learn.microsoft.com/en-us/windows/wsl/install)
+
+Clone the repository and check that the speed tool starts.
+
+```sh
+git clone https://github.com/v9833078908/reels_production.git
+cd reels_production
+python3 tools/speed.py --help
+```
+
 ## Quick start
 
-The speed tool requires Python 3.10+ and FFmpeg 5.1+ with the `libx264` encoder. It uses the Python standard library. On macOS, install the tools with `brew install python ffmpeg`. On Ubuntu 24.04, use `sudo apt-get install python3 ffmpeg`.
+Create a folder for local footage from the repository root.
 
-From the repository root, run this example with synthetic footage and a test tone:
+```sh
+mkdir -p local
+```
+
+Copy a finished clip to `local/input.mp4`, then run:
+
+```sh
+python3 tools/speed.py local/input.mp4 local/input-1.2x.mp4 --speed 1.2
+```
+
+To try it without your own footage, generate a six-second sample with a test tone.
 
 ```sh
 mkdir -p local
@@ -22,6 +52,8 @@ The result is an MP4 about five seconds long. Replace `local/sample.mp4` with yo
 ## Edit a vertical reel
 
 Open the [HyperFrames example](examples/vertical-reel/README.md) to preview a synthetic reel, change its overlay timing, and render it locally. HyperFrames requires Node.js and a compatible browser for preview and capture. The example documents its validated version.
+
+The standard setup needs no `.env` file. Use [`.env.example`](.env.example) if HyperFrames needs an explicit path to a Chrome executable. The example README shows how to load it.
 
 <img src="examples/vertical-reel/preview.jpg" alt="Vertical demo frame with a timed title on a dark green background" width="216">
 
