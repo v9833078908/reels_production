@@ -1,42 +1,91 @@
 # Reels Production Studio
 
-A local starter kit for editing vertical videos with FFmpeg, Whisper, and HyperFrames. Use the FFmpeg tool to retime a finished reel and the editable 9:16 example to learn how to place a timed overlay.
+**Монтажёр рилсов для экспертов, которые снимают сами.** Вы записываете видео и говорите, что хотите донести до зрителя. ИИ-агент берёт на себя весь монтаж — от разбора исходников и выбора вступления до субтитров, обработки звука и готового вертикального MP4. Вы смотрите черновик, даёте правки и утверждаете финал.
 
-## Install
+В наборе есть инструкция, учебный ролик и инструмент для ускорения готового видео. При работе над вашим роликом агент настраивает и запускает программы для монтажа на вашем компьютере.
 
-To clone the repository and run the speed tool, install Git, Python 3.10+, and FFmpeg 5.1+ with the `libx264` encoder. The tool uses the Python standard library.
+## Как сделать первый рилс
 
-| Platform | Install prerequisites |
+1. **Откройте агента на компьютере.** В приложении ChatGPT выберите **Codex**. Если у вас подписка Claude с доступом к Claude Code, откройте вкладку **Code** в приложении Claude и выберите **Local**. Подойдёт и другой агент, который умеет работать с папкой на вашем компьютере и запускать программы. У ChatGPT можно начать с бесплатного тарифа в пределах его лимитов. [Доступ к Codex](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) · [Доступ к Claude Code](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
+2. **Скачайте набор для монтажа.** На странице GitHub нажмите **Code → Download ZIP**, распакуйте архив и откройте распакованную папку в агенте. Попросите его прочитать этот README и помочь установить программы из раздела [«Установка»](#установка).
+3. **Дайте агенту исходники.** Попросите его создать папки для вашего первого проекта и ролика по схеме ниже. Откройте папку `raw/` в Finder или Проводнике и скопируйте туда материалы. Скажите агенту, для кого ролик и какую мысль он должен донести. Можно указать любимый дубль, желаемую длительность или то, что обязательно сохранить.
+4. **Посмотрите черновик.** Агент предложит начало, соберёт ролик и сохранит видео для просмотра в `output/`. Дайте правки обычными словами, указывая время, если это удобно. Готовый MP4 тоже будет в `output/`.
+
+## Проекты и материалы
+
+Создавайте отдельный **проект** для каждого бренда, блога или направления. Внутри проекта заведите отдельную папку для каждого **ролика**. Можно попросить агента создать папки, а затем перетащить в них файлы.
+
+```text
+projects/
+  мой-блог/
+    BRIEF.md                 # общие пожелания по стилю для всех роликов
+    первый-ролик/
+      raw/                   # сюда кладите исходники для этого ролика
+      work/                  # здесь агент хранит расшифровку и монтаж
+      output/                # здесь будут черновые и готовые видео
+```
+
+- **Что положить в `raw/`.** Видео с телефона, запись интервью или вебинара, несколько дублей одной реплики, видео для перебивок, фотографии, скриншоты и отдельные аудиозаписи. Достаточно одного видео, если в нём уже есть всё содержание.
+- **Что можно указать в `BRIEF.md`.** Это текстовый файл с пожеланиями для всех роликов проекта. Туда можно записать тему блога, аудиторию, стиль субтитров, цвета и произношение имён. Агент может сделать это за вас. Для первого ролика хватит описания в чате.
+- **Где взять результат.** Откройте `output/` внутри папки конкретного ролика. Рабочие материалы в `work/` пригодятся, когда вы попросите дополнительные правки.
+
+Папки `projects/` и `local/` исключены из Git, чтобы материалы не попали на GitHub при обычной публикации изменений. Посмотреть, как устроен монтаж, можно на [учебном ролике](examples/vertical-reel/README.md) из набора.
+
+## Дополнительные инструменты
+
+Их можно добавить, если этого требует ролик.
+
+| Если нужно | Что подключить к работе с агентом |
 | --- | --- |
-| macOS with Homebrew | `brew install git python ffmpeg` |
-| Ubuntu 24.04 | `sudo apt update && sudo apt install git python3 ffmpeg` |
-| Windows with WSL 2 | Open an Ubuntu 24.04 terminal in WSL and use the Ubuntu command. |
+| Речь плохо слышно из-за ветра или шума | Очистку звука и выделение голоса |
+| Нужен голос за кадром | Синтез речи для озвучки по тексту |
+| Нужен музыкальный фон | Генератор музыки |
+| Хочется показать пример на экране | Генератор изображений или инструмент для удаления фона у своей фотографии |
+| Хочется расшифровать речь через внешний сервис | Распознавание речи с отметками времени для субтитров |
 
-If needed, set up your platform first. [Install Homebrew on macOS](https://brew.sh/) · [Install WSL on Windows](https://learn.microsoft.com/en-us/windows/wsl/install)
+Вы можете подключить сервис через возможности своего агента или положить готовые изображения и аудио в `raw/`. Внешние сервисы подключаются отдельно и могут потребовать собственную учётную запись, ключ API и оплату. Локальные инструменты проекта работают без ключей API.
 
-Clone the repository and check that the speed tool starts.
+<a name="install"></a>
+
+## Установка
+
+Эти шаги можно выполнить вместе с агентом. Для нарезки и экспорта используется **FFmpeg**, для расшифровки речи — **Whisper**, а для титров и графики — **HyperFrames**. Скрипту ускорения видео нужен **Python 3.10+** и **FFmpeg 5.1+** с кодировщиком `libx264`.
+
+| Система | Как поставить Python и FFmpeg |
+| --- | --- |
+| macOS с Homebrew | `brew install python ffmpeg` |
+| Ubuntu 24.04 | `sudo apt update && sudo apt install python3 ffmpeg` |
+| Windows с WSL 2 | Откройте Ubuntu 24.04 в WSL и выполните команду для Ubuntu. Откройте ту же папку в агенте с доступом к командам WSL. |
+
+[Установка Homebrew на macOS](https://brew.sh/) · [Установка WSL на Windows](https://learn.microsoft.com/en-us/windows/wsl/install)
+
+- **Whisper.** Для расшифровки агент может установить локальную версию Whisper с таймингами слов под вашу систему. При первом запуске она скачает модель. [MLX Whisper для Mac с Apple Silicon](https://github.com/ml-explore/mlx-examples/blob/main/whisper/README.md)
+- **HyperFrames.** Понадобятся Node.js и совместимый браузер. Установка, просмотр и экспорт показаны в [инструкции к примеру](examples/vertical-reel/README.md). Файл [`.env.example`](.env.example) пригодится, если потребуется вручную указать путь к Chrome.
+
+<details>
+<summary>Команды для проверки установки и ускорения готового видео</summary>
+
+Если предпочитаете скачать через Git, установите Git и выполните в терминале:
 
 ```sh
 git clone https://github.com/v9833078908/reels_production.git
 cd reels_production
-python3 tools/speed.py --help
 ```
 
-## Quick start
-
-Create a folder for local footage from the repository root.
+Откройте скачанную папку в терминале и выполните команды ниже.
 
 ```sh
+python3 tools/speed.py --help
 mkdir -p local
 ```
 
-Copy a finished clip to `local/input.mp4`, then run:
+Положите готовый ролик в `local/` под именем `input.mp4` и запустите ускорение.
 
 ```sh
 python3 tools/speed.py local/input.mp4 local/input-1.2x.mp4 --speed 1.2
 ```
 
-To try it without your own footage, generate a six-second sample with a test tone.
+Для проверки без своих материалов можно создать шестисекундный ролик с тестовым изображением и звуковым сигналом.
 
 ```sh
 mkdir -p local
@@ -47,28 +96,10 @@ python3 tools/speed.py local/sample.mp4 local/sample-1.2x.mp4 --speed 1.2
 ffprobe -v error -show_entries format=duration -of default=nw=1 local/sample-1.2x.mp4
 ```
 
-The result is an MP4 about five seconds long. Replace `local/sample.mp4` with your own finished clip. The tool changes video and audio speed together, preserves audio pitch, and keeps text already rendered into the picture in sync. It accepts speeds from 0.5× to 2× and exports H.264 at 30 fps by default. It takes the first video track, optionally takes the first audio track, and requires SDR input with even dimensions. Use a new output filename in an existing directory on a local filesystem that supports hard links.
+На выходе будет MP4 длиной около пяти секунд. Скрипт синхронно меняет скорость видео и звука, сохраняет высоту голоса и тайминг субтитров, уже вшитых в изображение. Диапазон скорости — от 0,5× до 2×, по умолчанию экспорт в H.264 с 30 кадрами в секунду. Скрипт берёт первую видеодорожку и первую аудиодорожку, если она есть. Входное видео — SDR с чётными размерами кадра. Для результата укажите новое имя в существующей папке на файловой системе с поддержкой жёстких ссылок.
 
-## Edit a vertical reel
+</details>
 
-Open the [HyperFrames example](examples/vertical-reel/README.md) to preview a synthetic reel, change its overlay timing, and render it locally. HyperFrames requires Node.js and a compatible browser for preview and capture. The example documents its validated version.
+## Участие в проекте
 
-The standard setup needs no `.env` file. Use [`.env.example`](.env.example) if HyperFrames needs an explicit path to a Chrome executable. The example README shows how to load it.
-
-<img src="examples/vertical-reel/preview.jpg" alt="Vertical demo frame with a timed title on a dark green background" width="216">
-
-## Production workflow
-
-1. **Transcribe and outline.** Use a local Whisper implementation to get word timestamps, then confirm the wording and choose the hook, cuts, and closing line. [MLX Whisper for Apple Silicon](https://github.com/ml-explore/mlx-examples/blob/main/whisper/README.md) supports `word_timestamps=True`. Plan for an initial model download.
-2. **Cut and caption.** Place subtitles and overlays against the edited timeline. Review selected frames for readability, face coverage, and interface-safe margins.
-3. **Export and check.** Review the first and last frame, verify audio sync, and measure loudness. If your delivery calls for −14 LUFS and a true peak of at most −1 dBTP, measure the encoded MP4 with FFmpeg's `ebur128=peak=true` filter.
-
-Keep recordings, transcripts, project files and deliveries under the ignored `local/` directory or elsewhere outside this repository. The public example uses synthetic material and runs without API keys.
-
-## Development
-
-```sh
-python3 -m unittest discover -s tests -v
-```
-
-The tests use FFmpeg and ffprobe to check timing, output format, silent input, and overwrite protection. See [Contributing](CONTRIBUTING.md) for what to include in a contribution. The kit is available under the [MIT License](LICENSE).
+Как предложить исправление и запустить тесты, описано в [CONTRIBUTING.md](CONTRIBUTING.md). Проект распространяется по [лицензии MIT](LICENSE).
